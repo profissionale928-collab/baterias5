@@ -1,0 +1,1686 @@
+
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<link rel="icon" type="image/x-icon" href="https://i.imgur.com/CIstRaz.png"> <!-- Manter o favicon original ou buscar um da Moura -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width-device-width, initial-scale=1.0">
+<title>Baterias Moura - Distribuidor Oficial</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+:root{--azul-principal:#004a99;--azul-claro:#007bff;--branco:#fff;--cinza-fundo:#f4f6f9;--verde-whatsapp:#309716;--vermelho-preco:#d9534f; --cor-menu-texto: #333; --cor-menu-hover: #004a99; --cor-submenu-fundo: #fff;}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+body{background-color:var(--cinza-fundo);line-height:1.6}
+.container{width:90%;max-width:1200px;margin:0 auto}
+#pagina-container{display:flex;flex-direction:column;min-height:100vh}
+#conteudo-principal{flex-grow:1}
+
+/* --- NOVO CSS PARA O CABEÇALHO (MENU NOVO) --- */
+.novo-header {
+    background-color: var(--branco); 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    padding: 0px 0; 
+    border-bottom: 1px solid #eee;
+}
+
+.novo-header .container {
+    display: flex;
+    justify-content: flex-start; /* Ajustado para mobile */
+    align-items: center;
+    padding: 0; /* Ajustado para mobile */
+}
+
+/* Garante que o menu principal só apareça no desktop */
+.novo-header .main-nav {
+    display: block;
+    width: 100%;
+}
+
+.novo-header .main-nav ul {
+    list-style: none;
+    display: flex; 
+    margin: 0;
+    padding: 15px 0; /* Padding vertical centraliza */
+    justify-content: center; /* Centraliza os itens do menu no desktop */
+}
+
+.novo-header .main-nav > ul > li {
+    position: relative; 
+    margin: 0 15px; 
+}
+
+.novo-header .main-nav a {
+    text-decoration: none;
+    color: var(--cor-menu-texto);
+    font-weight: 600;
+    padding: 10px 5px; 
+    display: flex;
+    align-items: center;
+    transition: color 0.3s ease;
+}
+
+.novo-header .main-nav a:hover {
+    color: var(--cor-menu-hover);
+}
+
+.novo-header .main-nav .fa-chevron-down {
+    margin-left: 5px;
+    font-size: 0.7em; 
+    transition: transform 0.3s ease;
+}
+
+/* Sub-menu styling */
+.novo-header .main-nav ul ul {
+    display: none; 
+    position: absolute;
+    top: 100%; 
+    left: 0;
+    background-color: var(--cor-submenu-fundo);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    min-width: 180px; 
+    z-index: 900; 
+    border-radius: 5px;
+    padding: 10px 0;
+}
+
+.novo-header .main-nav ul ul li {
+    padding: 0; 
+}
+
+.novo-header .main-nav ul ul a {
+    padding: 8px 15px; 
+    color: var(--cor-menu-texto);
+    white-space: nowrap; 
+    font-weight: 400; 
+    justify-content: flex-start; 
+}
+
+.novo-header .main-nav ul ul a:hover {
+    background-color: #f5f5f5; 
+    color: var(--cor-menu-hover);
+}
+
+/* Mostra o sub-menu ao passar o mouse */
+.novo-header .main-nav > ul > li:hover > ul {
+    display: block;
+}
+
+/* Rotaciona a seta para cima ao passar o mouse */
+.novo-header .main-nav > ul > li:hover > a .fa-chevron-down {
+    transform: rotate(180deg);
+}
+/* --- FIM NOVO CSS PARA O CABEÇALHO --- */
+
+
+/* ESTILO DO HEADER AZUL (PADRÃO: DESKTOP) */
+.header-azul{
+    position: relative; 
+    /* Desktop: Cor sólida azul, sem imagem de fundo */
+    background-color: var(--azul-principal);
+    background-image: none;
+    color:var(--branco);
+    padding:30px 0; 
+    box-shadow:0 2px 4px rgba(0,0,0,.3); 
+    z-index: 10; 
+}
+
+/* Pseudoelemento para o efeito de FADE/Opacidade (OCULTADO NO DESKTOP) */
+.header-azul::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* Opacidade zero no desktop */
+    background-color: rgba(0, 0, 0, 0.4); 
+    opacity: 0; /* Chave: Esconde o pseudoelemento no Desktop */
+    z-index: -1; 
+}
+
+.header-azul .container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px; 
+    position: relative; 
+    z-index: 1;
+}
+
+/* NOVO: Estilo para a área do link que engloba as logos e o texto */
+.logo-area-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--branco); 
+    flex-shrink: 0;
+}
+/* Novo: Estilo para o H1 de texto */
+.logo-text{
+    font-size:1.8em;
+    margin-left: 10px; 
+    flex-shrink: 0; 
+    /* Remove text-shadow no Desktop (fundo sólido) */
+    text-shadow: none; 
+} 
+
+.menu-hamburguer { /* Botão hamburguer oculto no desktop */
+    display: none; 
+}
+
+/* ESTILO DA BARRA DE PESQUISA */
+.search-container {
+    flex-grow: 1; 
+    max-width: 400px; 
+    position: relative;
+}
+#search-input {
+    width: 100%;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1em;
+    outline: none;
+    transition: all 0.3s;
+}
+/* Ajuste de sombra para a barra de busca, para o fundo sólido */
+#search-input:focus {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5);
+}
+/* FIM ESTILO DA BARRA DE PESQUISA */
+
+/* --- CSS PARA LOGOS NA NAVBAR (TAMANHOS E CORES) --- */
+/* Logo 1: Branca/Vazada (Distribuidora) */
+.logo-distribuidora-nav {
+    height: 40px; 
+    margin-right: 10px; 
+    flex-shrink: 0;
+    filter: brightness(0) invert(1); /* Mantida branca */
+}
+
+/* Logo 2: Colorida (Kia & Hyundai) */
+.logo-kia-hyundai-nav {
+    height: 45px; 
+    margin-right: 0px; 
+    flex-shrink: 0;
+    filter: none; /* Mantida colorida */
+}
+
+
+@media (max-width: 768px) { 
+    
+    /* === MOBILE: ADICIONA A IMAGEM DE FUNDO E O FADE === */
+    .header-azul{
+        /* Mobile: Adiciona a imagem de fundo */
+        background-image: url('https://i.imgur.com/v8w7x7x.png'); /* Nova imagem de fundo Moura */
+        background-size: cover; 
+        background-position: center; 
+        padding: 20px 0; /* Padding ajustado para mobile */
+    }
+    
+    .header-azul::before {
+        /* Mobile: Ativa o fade (90% de opacidade) */
+        opacity: 1; 
+    }
+
+    .logo-text{
+        /* Devolve a sombra para o texto no mobile (para o fundo com imagem) */
+        text-shadow: 1px 1px 4px rgba(0,0,0,1); 
+    }
+
+    /* Logs e Layout Mobile (mantido como estava) */
+    .logo-distribuidora-nav {
+        height: 45px; 
+        margin-right: 5px;
+        filter: brightness(0) invert(1); 
+    }
+    .logo-kia-hyundai-nav {
+        height: 50px; 
+        margin-right: 10px;
+        filter: none; 
+    }
+
+    .logo-text {
+        display: none; 
+    }
+
+    .logo-area-link { 
+        order: 3; 
+        flex-grow: 1; 
+        justify-content: flex-start;
+        margin-right: 5px; 
+    } 
+
+    .header-azul .container {
+        justify-content: flex-start; 
+        gap: 5px; 
+    }
+    
+    .search-container { 
+        order: 5; 
+    }
+    .nav-acoes { 
+        order: 4; 
+    }
+}
+/* --- FIM NOVO CSS PARA LOGOS NA NAVBAR --- */
+
+.btn-carrinho{background-color:var(--azul-claro);color:var(--branco);border:none;padding:10px 15px;border-radius:5px;cursor:pointer;font-weight:700;transition:background-color .3s; flex-shrink: 0;}
+.btn-carrinho:hover{background-color:#0056b3}
+
+/* --- ESTILO DO MINI-BANNER --- */
+.mini-banner-area {
+    width: 100%;
+    overflow: hidden; 
+    height: 350px; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    background-color: #f0f0f0; 
+    display: flex; 
+    align-items: center;
+    justify-content: center;
+}
+#banner-slider {
+    display: flex;
+    transition: transform 0.5s ease-in-out; 
+    height: 100%;
+    white-space: nowrap; 
+    align-items: center;
+}
+.banner-slide {
+    width: 100%; 
+    flex-shrink: 0;
+    height: 100%;
+    display: inline-flex; 
+    align-items: center;
+    justify-content: center;
+}
+.banner-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    object-position: center;
+}
+/* --- FIM ESTILO DO MINI-BANNER --- */
+
+/* --- ESTILO DO BLOCO DE PAGAMENTO SELECIONÁVEL --- */
+.payment-option-block {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 10px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: var(--branco);
+    font-weight: 600;
+    color: #333;
+}
+
+.payment-option-block:hover {
+    border-color: var(--azul-claro);
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+}
+
+.payment-option-block input[type="radio"] {
+    margin-right: 15px;
+    /* Estilização básica do radio button */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #999;
+    border-radius: 50%;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.payment-option-block input[type="radio"]:checked {
+    border-color: var(--azul-principal);
+    background-color: var(--azul-principal);
+}
+
+.payment-option-block input[type="radio"]:checked::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--branco);
+}
+
+.payment-option-block:has(input[type="radio"]:checked) {
+    border-color: var(--azul-principal);
+    box-shadow: 0 0 8px rgba(0, 74, 153, 0.5);
+    background-color: #e6f0ff; /* Fundo levemente azul para seleção */
+}
+
+/* --- FIM ESTILO DO BLOCO DE PAGAMENTO SELECIONÁVEL --- */
+
+
+.produtos-destaque{padding:40px 0}
+.produtos-destaque h3{text-align:center;color:var(--azul-principal);margin-bottom:30px;font-size:2em}
+.grid-produtos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;min-height:300px;position:relative}
+.produto-card.hidden {
+    display: none !important;
+}
+.produto-card{background-color:var(--branco);border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.1);padding:20px;text-align:center;transition:transform .3s; cursor: pointer;}
+.produto-card:hover{transform:translateY(-5px);box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.produto-card img{width:100%;max-height:180px;object-fit:contain;margin-bottom:15px}
+.produto-card h4{color:var(--azul-principal);font-size:1.2em;margin-bottom:5px}
+.produto-card p{color:#666;font-size:.9em;margin-bottom:10px}
+.preco{font-size:1.4em;color:var(--vermelho-preco);font-weight:700;margin-bottom:15px;display:block}
+.btn-adicionar{background-color:var(--cor-menu-hover);color:var(--branco);border:none;padding:10px 20px;border-radius:5px;cursor:pointer;font-weight:700;transition:background-color .3s}
+.btn-adicionar:hover{background-color:var(--azul-claro)}
+.btn-adicionar.loading {
+    pointer-events: none; /* Desabilita cliques */
+    opacity: 0.8;
+    position: relative;
+    color: transparent !important; /* Esconde o texto */
+}
+.btn-adicionar.loading::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin-left: -8px;
+    margin-top: -8px;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--branco);
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+.modal{display:none;position:fixed;z-index:1001;left:0;top:0;width:100%;height:100%;overflow:auto;background-color:rgba(0,0,0,.4)}
+.modal-content{background-color:var(--branco);margin:10% auto;padding:25px;border-radius:10px;width:90%;max-width:500px;position:relative;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.fechar-modal{color:#aaa;float:right;font-size:28px;font-weight:700;cursor:pointer}
+.fechar-modal:hover{color:#000}
+#itens-carrinho{margin-top:15px;max-height:300px;overflow-y:auto;border-bottom:1px solid #eee;padding-bottom:15px}
+.item-carrinho{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-top: 1px solid #eee;
+    position: relative;
+}
+.item-carrinho span:nth-child(1) { flex: 3; margin-right: 15px; font-size: 0.95em; min-width: 120px;}
+.item-carrinho span:nth-child(2) { flex: 0 0 40px; text-align: center; font-weight: bold;}
+.item-carrinho strong { flex: 1; text-align: right; min-width: 60px;}
+.item-carrinho .btn-remover {
+    background: none;
+    border: none;
+    color: #aaa;
+    font-size: 1.2em;
+    cursor: pointer;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 5px;
+    line-height: 1;
+}
+.item-carrinho .btn-remover:hover {
+    color: #d9534f;
+}
+.opcao-frete-label {
+    display: block;
+    margin-bottom: 8px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.opcao-frete-label:hover {
+    background-color: #f9f9f9;
+}
+.opcao-frete-label input[type="radio"] {
+    margin-right: 10px;
+}
+.opcao-frete-label input[type="radio"]:checked + span {
+    font-weight: bold;
+    color: var(--azul-principal);
+}
+.btn-azul-escuro.loading {
+    pointer-events: none;
+    opacity: 0.8;
+    position: relative;
+    color: transparent !important;
+}
+.btn-azul-escuro.loading::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin-left: -8px;
+    margin-top: -8px;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--branco);
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+.resumo-total{text-align:right;margin-top:15px;font-size:1.2em;font-weight:700;color:var(--azul-principal)}
+.resumo-total span{color:var(--vermelho-preco)}
+.formulario-pedido input{width:100%;padding:10px;margin-bottom:10px;border:1px solid #ccc;border-radius:5px;font-size:1em}
+.btn-whatsapp-finalizar{background-color:var(--verde-whatsapp);color:var(--branco);border:none;padding:12px 20px;border-radius:5px;cursor:pointer;font-weight:700;transition:background-color .3s;width:100%;margin-top:10px}
+.btn-whatsapp-finalizar:hover{background-color:#258a10}
+.btn-azul-escuro{background-color:var(--azul-principal);color:var(--branco);border:none;padding:12px 20px;border-radius:5px;cursor:pointer;font-weight:700;transition:background-color .3s;width:100%}
+.btn-azul-escuro:hover{background-color:#003a7a}
+.texto-centralizado{text-align:center;color:#666;padding:15px 0}
+.mensagem-status{margin-top:10px;text-align:center;font-weight:600}
+#notification-snackbar{visibility:hidden;min-width:250px;background-color:#333;color:#fff;text-align:center;border-radius:2px;padding:16px;position:fixed;z-index:10000;left:20px;top:20px;font-size:1em;box-shadow:0 4px 8px rgba(0,0,0,.2)}
+#notification-snackbar.show{visibility:visible;-webkit-animation:fadein .5s,fadeout .5s 3.5s;animation:fadein .5s,fadeout .5s 3.5s}
+@-webkit-keyframes fadein{from{top:0;opacity:0}to{top:20px;opacity:1}}
+@keyframes fadein{from{top:0;opacity:0}to{top:20px;opacity:1}}
+@-webkit-keyframes fadeout{from{top:20px;opacity:1}to{top:0;opacity:0}}
+@keyframes fadeout{from{top:20px;opacity:1}to{top:0;opacity:0}}
+.whatsapp-float{position:fixed;bottom:20px;right:20px;z-index:999}
+.whatsapp-float a{display:flex;align-items:center;background-color:var(--verde-whatsapp);color:var(--branco);padding:10px 15px;border-radius:50px;text-decoration:none;font-weight:700;box-shadow:0 4px 8px rgba(0,0,0,.2);transition:background-color .3s}
+.whatsapp-float a:hover{background-color:#258a10}
+.whatsapp-float i{font-size:1.5em;margin-right:10px}
+.footer-azul {
+    background-color: var(--azul-principal);
+    color: var(--branco);
+    padding-top: 50px;
+    margin-top: 30px;
+}
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    padding-bottom: 30px;
+}
+.footer-col h4 {
+    font-size: 1.4em;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 10px;
+}
+.footer-col h4::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 50px;
+    height: 3px;
+    background-color: var(--azul-claro);
+}
+.footer-col p {
+    font-size: 0.95em;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+.footer-col ul {
+    list-style: none;
+}
+.footer-col ul li {
+    margin-bottom: 10px;
+}
+.footer-col ul li a {
+    color: var(--branco);
+    text-decoration: none;
+    font-size: 0.95em;
+    transition: color 0.3s;
+}
+.footer-col ul li a:hover {
+    color: var(--azul-claro);
+}
+.contato-info p {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.contato-info i {
+    margin-right: 10px;
+    color: var(--azul-claro);
+}
+.newsletter-form {
+    display: flex;
+    margin-top: 15px;
+}
+.newsletter-form input {
+    padding: 10px;
+    border: none;
+    border-radius: 5px 0 0 5px;
+    outline: none;
+    flex-grow: 1;
+}
+.btn-newsletter {
+    background-color: var(--verde-whatsapp);
+    color: var(--branco);
+    border: none;
+    padding: 10px 15px;
+    border-radius: 0 5px 5px 0;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+.btn-newsletter:hover {
+    background-color: #1a7c47;
+}
+
+/* Ícones Sociais */
+.social-icons {
+    margin-top: 20px;
+}
+.social-icons a {
+    color: var(--branco);
+    font-size: 1.5em;
+    margin-right: 15px;
+    transition: color 0.3s;
+}
+.social-icons a:hover {
+    color: var(--azul-claro);
+}
+
+/* Linha de Direitos Autorais */
+.footer-bottom {
+    padding: 15px 0;
+    font-size: 0.85em;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* --- INÍCIO DO CSS MOBILE (Media Query) --- */
+@media (max-width: 1199px) {
+    /* NOVO: REMOVE O MINI-BANNER EM TELAS ABAIXO DE 1200PX */
+    .mini-banner-area {
+        display: none;
+        height: 0;
+    }
+}
+
+@media (max-width: 768px) { 
+    .container { width: 95%; }
+
+    /* 1. Menu Hamburguer Visível */
+    .menu-hamburguer {
+        display: block;
+        background: none;
+        border: none;
+        color: var(--branco);
+        font-size: 1.5em;
+        cursor: pointer;
+        padding: 0;
+        margin-right: 15px;
+        order: 0; 
+        text-shadow: 0 0 5px rgba(0,0,0,0.8);
+    }
+
+    /* 2. Layout do Header Azul em Mobile */
+    .header-azul .container {
+        flex-wrap: wrap; 
+        justify-content: space-between;
+        gap: 5px; 
+        justify-content: flex-start; 
+    }
+    
+    /* Logos maiores no mobile (tamanhos de imagem já ajustados na etapa anterior) */
+    .logo-distribuidora-nav {
+        height: 45px; 
+        margin-right: 5px;
+    }
+    .logo-kia-hyundai-nav {
+        height: 50px; 
+        margin-right: 10px;
+    }
+    
+    /* ESCONDE O TÍTULO DE TEXTO NO MOBILE */
+    .logo-text { 
+        display: none; 
+    } 
+
+    /* NOVO: A área do link de logo com as IMAGENS */
+    .logo-area-link { 
+        order: 3; 
+        flex-grow: 1; 
+        justify-content: flex-start;
+        margin-right: 5px; 
+    } 
+
+    .search-container { 
+        width: 100%; 
+        max-width: none; 
+        order: 5; 
+    }
+    .nav-acoes { 
+        order: 4; 
+    }
+    .btn-carrinho { 
+        width: auto; 
+        padding: 8px 12px; 
+    }
+
+
+    /* 3. Menu Principal (Novo-header) Transforma-se em Mobile */
+    .novo-header {
+        position: fixed;
+        top: 0;
+        left: -100%; 
+        width: 80%;
+        max-width: 300px;
+        height: 100%;
+        background-color: var(--branco);
+        z-index: 9999;
+        transition: left 0.4s ease-in-out;
+        box-shadow: 2px 0 5px rgba(0,0,0,0.2);
+        border-bottom: none;
+        overflow-y: auto; 
+    }
+    /* Classe para mostrar o menu */
+    .novo-header.show-menu {
+        left: 0;
+    }
+    
+    /* Ajustes internos do menu mobile */
+    .novo-header .container {
+        flex-direction: column;
+        padding: 60px 0 20px 0; 
+        justify-content: flex-start;
+        align-items: flex-start;
+        width: 100%;
+    }
+    .novo-header .main-nav > ul {
+        flex-direction: column;
+        padding: 0; 
+        width: 100%;
+    }
+    .novo-header .main-nav > ul > li {
+        margin: 0;
+        width: 100%;
+        border-bottom: 1px solid #eee;
+    }
+    .novo-header .main-nav a {
+        padding: 15px 20px;
+        justify-content: space-between; 
+        width: 100%;
+    }
+    
+    /* Submenu no Mobile */
+    .novo-header .main-nav ul ul {
+        position: static; 
+        display: none; 
+        box-shadow: none;
+        min-width: auto;
+        border-radius: 0;
+        padding: 0;
+        background-color: #f9f9f9; 
+        border-top: 1px solid #eee;
+    }
+    .novo-header .main-nav ul ul a {
+        padding: 10px 35px; 
+        font-size: 0.95em;
+    }
+
+    /* Efeito hover vira toggle/click no mobile */
+    .novo-header .main-nav > ul > li:hover > ul {
+        display: none; 
+    }
+    /* A seta não precisa girar no mobile, pois a abertura será via JS (toggle) */
+    .novo-header .main-nav > ul > li:hover > a .fa-chevron-down {
+        transform: none;
+    }
+
+    /* Outros ajustes mobile existentes */
+    .produtos-destaque { padding: 20px 0; }
+    .produtos-destaque h3 { font-size: 1.5em; margin-bottom: 20px; }
+    .grid-produtos { gap: 20px; }
+    .modal-content { margin: 5% auto; width: 95%; padding: 20px; }
+    .item-carrinho { flex-wrap: wrap; }
+    .item-carrinho span:nth-child(1) { flex: 1 1 100%; margin-bottom: 5px; margin-right: 0; font-size: 1em; }
+    .item-carrinho span:nth-child(2) { flex: 0 0 auto; text-align: left; order: 2; margin-right: 15px; min-width: auto; }
+    .item-carrinho strong { flex: 1 1 auto; text-align: right; min-width: 60px; order: 3; }
+    .item-carrinho .btn-remover { order: 4; margin-left: 10px; position: static; }
+    #notification-snackbar { left: 50%; transform: translateX(-50%); min-width: 90%; top: 15px; }
+    .mini-banner-area { height: 200px; }
+    .whatsapp-float {
+        right: 10px;
+        bottom: 10px;
+    }
+    .whatsapp-float a {
+        padding: 8px 12px;
+        font-size: 0.9em;
+    }
+    
+    /* AJUSTE MOBILE PARA O FOOTER */
+    .footer-azul {
+        padding-top: 30px;
+    }
+    .footer-grid {
+        grid-template-columns: 1fr; 
+        gap: 25px;
+        text-align: center; 
+        padding-bottom: 20px;
+    }
+    .footer-col h4 {
+        text-align: center;
+    }
+    .footer-col h4::after {
+        left: 50%;
+        transform: translateX(-50%); 
+    }
+    .contato-info p {
+        justify-content: center; 
+    }
+    .social-icons {
+        margin-top: 10px;
+        text-align: center;
+    }
+    .newsletter-form {
+        flex-direction: column; 
+    }
+    .newsletter-form button {
+        width: 100%;
+    }
+}
+/* --- FIM DO CSS MOBILE --- */
+.item-carrinho {
+		    display: flex;
+		    align-items: center;
+		    justify-content: space-between;
+		    padding: 10px 0;
+		    border-bottom: 1px solid #eee;
+		}
+		.item-carrinho:last-child {
+		    border-bottom: none;
+		}
+		.item-info {
+		    display: flex;
+		    align-items: center;
+		    flex-grow: 1;
+		}
+		.carrinho-img {
+		    width: 50px;
+		    height: 50px;
+		    object-fit: contain;
+		    margin-right: 10px;
+		    border-radius: 3px;
+		}
+		</style>
+	</head>
+	<body>
+	<div id="pagina-container">
+	<header class="header-azul">
+	<div class="container">
+	    <button id="menu-hamburguer" class="menu-hamburguer">
+	        <i class="fas fa-bars"></i>
+	    </button>
+	    
+	    <a class='logo-area-link' href='/'>
+	        <img src="https://i.imgur.com/v8w7x7x.png" alt="Logo Moura" class="logo-distribuidora-nav">
+	        <img src="https://i.imgur.com/v8w7x7x.png" alt="Logo Moura" class="logo-kia-hyundai-nav" style="display:none;"> <!-- Escondida para usar apenas uma logo -->
+	        <h1 class="logo-text">Distribuidor Oficial Baterias Moura</h1>
+	    </a>
+	    <div class="search-container">
+	        <input type="text" id="search-input" placeholder="Buscar por modelo ou amperagem...">
+	    </div>
+	    
+	    <div class="nav-acoes">
+	        <button id="abrir-carrinho" class="btn-carrinho">
+	            <i class="fas fa-shopping-cart"></i> Carrinho (<span id="contador-carrinho">0</span>)
+	        </button>
+	    </div>
+	</div>
+	</header>
+	
+	<header class="novo-header" id="menu-mobile-container">
+	    <div class="container">
+	        <nav class="main-nav" id="menu-mobile">
+	            <ul>
+	                <li><a href='/quemsomos'>Quem Somos</a></li>
+	                <li class="has-submenu">
+	                    <a href="#">Baterias <i class="fas fa-chevron-down"></i></a>
+	                    <ul class="submenu">
+	                        <li><a href="#" onclick="filterByBrand('Automotiva'); return false;">Automotiva</a></li>
+	                        <li><a href="#" onclick="filterByBrand('Moto'); return false;">Moto</a></li>
+	                        <li><a href="#" onclick="filterByBrand('Estacionária'); return false;">Estacionária</a></li>
+	                    </ul>
+	                </li>
+	                <li><a href='/noticias'>Dicas e Manutenção</a></li>
+	                <li class="has-submenu">
+	                    <a href="#">Contato <i class="fas fa-chevron-down"></i></a>
+	                    <ul class="submenu">
+	                        <li><a href="https://api.whatsapp.com/send?phone=5511960720059&text=Ol%C3%A1%2C%20preciso%20de%20ajuda%20com%20baterias%20Moura." target="_blank">Fale Conosco</a></li>
+	                        <li><a href="#">Onde Encontrar</a></li>
+	                    </ul>
+	                </li>
+	                <li>
+	                    <a href="https://api.whatsapp.com/send?phone=5511960720059&text=Ol%C3%A1%2C%20preciso%20de%20ajuda%20com%20baterias%20Moura." target="_blank" style="color: var(--azul-claro); font-weight: 700;">
+	                        Solicite seu Orçamento
+	                    </a>
+	                </li>
+	            </ul>
+	        </nav>
+	    </div>
+	</header>
+	<section class="mini-banner-area">
+	    <div id="banner-slider">
+	        <div class="banner-slide">
+	            <img src="https://i.imgur.com/v8w7x7x.png" alt="Banner Bateria Moura">
+	        </div>
+	        <div class="banner-slide">
+	            <img src="https://i.imgur.com/v8w7x7x.png" alt="Banner Bateria Moura">
+	        </div>
+	        <div class="banner-slide">
+	            <img src="https://i.imgur.com/v8w7x7x.png" alt="Banner Bateria Moura">
+	        </div>
+	    </div>
+	</section>
+	<main id="conteudo-principal">
+	<section id="produtos" class="produtos-destaque container">
+	<h3>Baterias em Destaque</h3>
+	<div class="grid-produtos" id="lista-produtos"></div>
+	</section>
+	</main>
+	<div id="modal-carrinho" class="modal">
+	<div class="modal-content">
+	<span class="fechar-modal">&times;</span>
+	<h4>Seu Carrinho de Pedidos</h4>
+	<div id="itens-carrinho">
+	<p id="carrinho-vazio" class="texto-centralizado">O carrinho está vazio.</p>
+	</div>
+	<div id="calculo-frete-area" style="display: none;">
+	    <h5>Calcular Frete e Opções de Envio</h5>
+	    <div style="display: flex; gap: 10px; margin-top: 10px;">
+	        <input type="text" id="campo-cep" placeholder="CEP (apenas números)" maxlength="8" style="flex-grow: 1; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 1em;">
+	        <button id="btn-calcular-frete" class="btn-azul-escuro" style="width: auto; padding: 10px 15px; margin-top: 0;">Calcular</button>
+	    </div>
+	    <p id="endereco-info" style="margin-top: 5px; font-size: 0.9em; color: #666; min-height: 1.2em;"></p>
+	    <div id="opcoes-frete" style="margin-top: 10px; display: none;">
+	        <label class="opcao-frete-label">
+	            <input type="radio" name="opcao-frete" value="39.00" data-descricao="Envio" data-prazo="Amanhã">
+	            <span>Envio (R$ 39,00) - Entrega: Amanhã</span>
+	        </label>
+	        <label class="opcao-frete-label">
+	            <input type="radio" name="opcao-frete" value="55.00" data-descricao="Envio + Instalação" data-prazo="Amanhã">
+	            <span>Envio + Instalação (R$ 55,00) - Entrega: Amanhã</span>
+	        </label>
+	    </div>
+	    <p id="frete-status" style="margin-top: 10px; font-weight: 600; color: var(--vermelho-preco);"></p>
+	</div>
+
+	<div id="opcoes-pagamento-area" style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee;">
+		    <h5>Opção de Pagamento</h5>
+		    <label class="opcao-pagamento-label payment-option-block">
+		        <input type="radio" name="opcao-pagamento" value="pagamento-entrega" checked>
+		        Pagamento após a entrega
+		    </label>
+		</div>
+		<div class="resumo-total">
+	<strong>Total:</strong> <span id="valor-total">R$ 0,00</span>
+	</div>
+	<div id="formulario-pedido" class="formulario-pedido" style="display:none;">
+	<h5>Detalhes para Envio do Pedido via WhatsApp</h5>
+	<input type="text" id="campo-nome" placeholder="Seu Nome Completo" required>
+	<input type="tel" id="campo-whatsapp" placeholder="Seu WhatsApp (apenas números)" required>
+	<button id="finalizar-whatsapp" class="btn-whatsapp-finalizar">
+	<i class="fab fa-whatsapp"></i> Enviar Pedido para Atendente
+	</button>
+	<p id="mensagem-status" class="mensagem-status"></p>
+	</div>
+	<button id="btn-iniciar-pedido" class="btn-azul-escuro" style="margin-top:15px;">
+	Finalizar Pedido
+	</button>
+	</div>
+	</div>
+	
+	<div id="detalhes-produto-modal" class="modal">
+	    <div class="modal-content">
+	        <span class="fechar-modal" onclick="fecharDetalhesProdutoModal()">&times;</span>
+	        <h3 style="color:var(--azul-principal); margin-bottom: 20px;">Detalhes do Produto</h3>
+	        <div id="detalhes-produto-body">
+	            </div>
+	    </div>
+	</div>
+	<footer class="footer-azul">
+	    <div class="container footer-grid">
+	        <div class="footer-col footer-info">
+	            <h4 class="footer-logo">Baterias Moura - Distribuidor</h4>
+	            <p>A energia que move o Brasil. Distribuidor oficial das Baterias Moura.</p>
+	            
+	            <div class="contato-info">
+	                <p><i class="fab fa-whatsapp"></i>(11) 96072-0059</p>
+	                <p><i class="fas fa-envelope"></i> contato@bateriasmoura.com.br</p>
+	            </div>
+	
+	        </div>
+	
+	        <div class="footer-col footer-links">
+	            <h4>Navegação Rápida</h4>
+	            <ul>
+	                <li><a href='/quemsomos'>Quem Somos</a></li>
+	                <li><a href="#" onclick="filterByBrand('Automotiva'); return false;">Baterias Automotivas</a></li>
+	                <li><a href="#" onclick="filterByBrand('Moto'); return false;">Baterias para Moto</a></li>
+	                <li><a href='/noticias'>Dicas e Manutenção</a></li>
+	                <li><a href="#">Política de Privacidade</a></li>
+	            </ul>
+	        </div>
+	
+	        <div class="footer-col footer-newsletter">
+	            <h4>Receba Nossas Novidades</h4>
+	            <p>Inscreva-se e receba promoções exclusivas e dicas de manutenção de baterias.</p>
+	            <form action="#" method="post" class="newsletter-form">
+	                <input type="email" placeholder="Seu E-mail" required>
+	                <button type="submit" class="btn-newsletter">Inscrever</button>
+	            </form>
+	        </div>
+	    </div>
+	    
+	    <div class="footer-bottom">
+	        <div class="container">
+	            <p>&copy; 2025 Baterias Moura - Distribuidor Oficial. Todos os direitos reservados.</p>
+	        </div>
+	    </div>
+	</footer>
+	</div>
+	
+	<div id="notification-snackbar"></div>
+	
+	<div class="whatsapp-float">
+	    <a href="https://api.whatsapp.com/send?phone=5511960720059&text=Ol%C3%A1%2C%20preciso%20de%20ajuda%20com%20baterias%20Moura." target="_blank">
+	        <i class="fab fa-whatsapp"></i>
+	        Solicitar Orçamento
+	    </a>
+	</div>
+	<script>
+	
+	const catalogoPecas=[
+	// Baterias Moura de Exemplo
+	{id: 101, nome: "Moura M50ED - 50Ah", preco: 349.90, preco_de: 399.90, modelo: "Automotiva", estoque: 50, imagem_url: "https://cdn.shopify.com/s/files/1/0771/3115/3652/files/17303139164879-moura_pack_frontal_a-684b0da176fa5_1.png?v=1762392888", descricaoCompleta: "Bateria Moura 50Ah, ideal para carros populares com baixa demanda elétrica. Livre de manutenção, 18 meses de garantia."},
+	{id: 102, nome: "Moura M60AD - 60Ah", preco: 499.90, preco_de: 549.90, modelo: "Automotiva", estoque: 50, imagem_url: "https://cdn.shopify.com/s/files/1/0771/3115/3652/files/17303139164879-moura_pack_frontal_a-684b0da176fa5_1.png?v=1762392888", descricaoCompleta: "Bateria Moura 60Ah, alta performance e durabilidade. Indicada para veículos médios e com equipamentos eletrônicos."},
+	{id: 103, nome: "Moura M70AE - 70Ah", preco: 619.90, preco_de: 689.90, modelo: "Automotiva", estoque: 32, imagem_url: "https://cdn.shopify.com/s/files/1/0771/3115/3652/files/17303139164879-moura_pack_frontal_a-684b0da176fa5_1.png?v=1762392888", descricaoCompleta: "Bateria Moura 70Ah, excelente para veículos de grande porte, SUVs e picapes. Maior poder de arranque e resistência."},
+	{id: 101, nome: "Moura M40FD - 40Ah", preco: 349.90, preco_de: 389.90, modelo: "Automotiva", estoque: 50, imagem_url: "https://cdn.shopify.com/s/files/1/0771/3115/3652/files/17303139164879-moura_pack_frontal_a-684b0da176fa5_1.png?v=1762392888", descricaoCompleta: "Bateria Moura 40Ah, ideal para carros populares com baixa demanda elétrica. Livre de manutenção, 18 meses de garantia."},
+	{id: 104, nome: "Moura Moto MA5-D - 5Ah", preco: 189.90, preco_de: 219.90, modelo: "Moto", estoque: 21, imagem_url: "https://cdn.shopify.com/s/files/1/0771/3115/3652/files/17303139164879-moura_pack_frontal_a-684b0da176fa5_1.png?v=1762392888", descricaoCompleta: "Bateria Moura para motos 5Ah, tecnologia AGM/VRLA. Ideal para motos de baixa cilindrada. Pronta para uso."},
+	{id: 105, nome: "Moura Moto MA9-E - 9Ah", preco: 279.90, preco_de: 319.90, modelo: "Moto", estoque: 21, imagem_url: "https://i.imgur.com/M7q1z0Z.png", descricaoCompleta: "Bateria Moura para motos 9Ah, maior capacidade e durabilidade. Indicada para motos de média e alta cilindrada."},
+	{id: 106, nome: "Moura Estacionária Clean 100Ah", preco: 1250.00, preco_de: 1350.00, modelo: "Estacionária", estoque: 21, imagem_url: "https://i.imgur.com/M7q1z0Z.png", descricaoCompleta: "Bateria Moura Estacionária 100Ah, para sistemas de energia solar, no-breaks e telecomunicações. Ciclo profundo e longa vida útil."},
+	{id: 107, nome: "Moura M48FD - 48Ah", preco: 399.90, preco_de: 439.90, modelo: "Automotiva", estoque: 21, imagem_url: "https://i.imgur.com/M7q1z0Z.png", descricaoCompleta: "Bateria Moura 48Ah, excelente custo-benefício para veículos compactos e sedans."},
+	{id: 108, nome: "Moura M80AD - 80Ah", preco: 750.00, preco_de: 820.00, modelo: "Automotiva", estoque: 21, imagem_url: "https://i.imgur.com/M7q1z0Z.png", descricaoCompleta: "Bateria Moura 80Ah, máxima potência para veículos com alta exigência elétrica."},
+	{id: 109, nome: "Moura Estacionária Clean 60Ah", preco: 890.00, preco_de: 950.00, modelo: "Estacionária", estoque: 21, imagem_url: "https://i.imgur.com/M7q1z0Z.png", descricaoCompleta: "Bateria Moura Estacionária 60Ah, ideal para no-breaks e sistemas de segurança."},
+	{id: 110, nome: "Moura Moto MA7-D - 7Ah", preco: 229.90, preco_de: 259.90, modelo: "Moto", estoque: 21, imagem_url: "https://i.imgur.com/M7q1z0Z.png", descricaoCompleta: "Bateria Moura para motos 7Ah, confiabilidade e desempenho para o dia a dia."},
+	]
+	
+	let carrinho=[];
+	let freteSelecionado = null; // Variável global para armazenar a opção de frete selecionada
+	const listaProdutosEl=document.getElementById('lista-produtos');
+	const contadorCarrinhoEl=document.getElementById('contador-carrinho');
+	const modalCarrinhoEl=document.getElementById('modal-carrinho');
+	const itensCarrinhoEl=document.getElementById('itens-carrinho');
+	const valorTotalEl=document.getElementById('valor-total');
+	const carrinhoVazioEl=document.getElementById('carrinho-vazio');
+	const formularioPedidoEl=document.getElementById('formulario-pedido');
+	const btnIniciarPedidoEl=document.getElementById('btn-iniciar-pedido');
+	const btnFinalizarWhatsAppEl=document.getElementById('finalizar-whatsapp');
+	const mensagemStatusEl=document.getElementById('mensagem-status');
+	const notificationSnackbarEl=document.getElementById('notification-snackbar');
+	const searchInputEl = document.getElementById('search-input'); 
+	const bannerSliderEl = document.getElementById('banner-slider'); 
+	
+	// Variáveis do Banner Slider
+	let currentSlide = 0;
+	const totalSlides = 3; 
+	
+	// Variáveis do Menu Mobile
+	const menuHamburguerEl = document.getElementById('menu-hamburguer');
+	const menuMobileContainerEl = document.getElementById('menu-mobile-container');
+	const submenuLinks = document.querySelectorAll('#menu-mobile .has-submenu > a');
+	
+	function showNotification(message) {
+	    notificationSnackbarEl.classList.remove('show');
+	    notificationSnackbarEl.innerHTML = message;
+	    notificationSnackbarEl.classList.add('show');
+	    
+	    setTimeout(() => {
+	        notificationSnackbarEl.classList.remove('show');
+	    }, 4000); 
+	}
+	
+	function startBannerSlider() {
+	    // A função de slider só precisa ser executada se o banner estiver visível
+	    if(window.innerWidth >= 1200) {
+	        setInterval(() => {
+	            currentSlide = (currentSlide + 1) % totalSlides;
+	            const offset = -currentSlide * 100;
+	            bannerSliderEl.style.transform = `translateX(${offset}%)`;
+	        }, 3000); 
+	    }
+	}
+	
+	function carregarProdutos(){
+	listaProdutosEl.innerHTML=catalogoPecas.map(p=>`
+	<div class="produto-card" data-id="${p.id}" data-nome="${p.nome.toLowerCase()}" data-modelo="${p.modelo.toLowerCase()}">
+	<img src="${p.imagem_url}" alt="${p.nome}">
+	<h4>${p.nome}</h4>
+	<p>Tipo: ${p.modelo}</p>
+	<div class="preco-container">
+		    ${p.preco_de ? `<span class="preco-de">De R$ ${p.preco_de.toFixed(2).replace('.',',')}</span>` : ''}
+		    <span class="preco-por">Por R$ ${p.preco.toFixed(2).replace('.',',')}</span>
+		</div>
+	<button class="btn-adicionar" data-id="${p.id}" data-nome="${p.nome}" data-preco="${p.preco}" data-modelo="${p.modelo}">
+	Adicionar ao Carrinho
+	</button>
+	</div>
+	`).join('');
+	document.querySelectorAll('.btn-adicionar').forEach(b=>b.addEventListener('click',adicionarAoCarrinho));
+	// Re-adiciona o listener para o modal de detalhes após carregar os produtos
+	adicionarListenersDetalheProduto();
+	}
+	
+	
+	// Função que filtra por marca, limpando a busca por texto
+	function filterByBrand(brand) {
+	    searchInputEl.value = ''; 
+	    filterProducts(brand); 
+	    // Fechar menu mobile se estiver aberto após clique
+	    if (window.innerWidth <= 768) {
+	         menuMobileContainerEl.classList.remove('show-menu');
+	    }
+	}
+	
+	// Função de filtro unificada (para busca por texto e marca)
+	function filterProducts(filterTermOrBrand = null) {
+	    const filterValue = filterTermOrBrand ? filterTermOrBrand.toLowerCase().trim() : searchInputEl.value.toLowerCase().trim();
+	    const cards = document.querySelectorAll('.produto-card');
+	
+	    cards.forEach(card => {
+	        const nome = card.dataset.nome;
+	        const modelo = card.dataset.modelo;
+	        
+	        if (filterValue === '') {
+	            card.classList.remove('hidden');
+	            return;
+	        }
+	
+	        // Filtra por nome, modelo (tipo de bateria) ou pela marca (Moura)
+	        if (nome.includes(filterValue) || modelo.includes(filterValue) || 'moura'.includes(filterValue)) {
+	            card.classList.remove('hidden');
+	        } else {
+	            card.classList.add('hidden');
+	        }
+	    });
+	}
+	
+	
+	function renderizarCarrinho(){
+	    // Lógica de reset do frete ao renderizar o carrinho SOMENTE se o carrinho estiver vazio
+	    const campoCep = document.getElementById('campo-cep');
+	    const enderecoInfo = document.getElementById('endereco-info');
+	    const opcoesFreteDiv = document.getElementById('opcoes-frete');
+	    const freteStatus = document.getElementById('frete-status');
+	    
+	    // Continua com a lógica original
+	
+		    
+		itensCarrinhoEl.innerHTML='';
+		let total=0;
+	if(carrinho.length===0){
+	carrinhoVazioEl.style.display='block';
+	btnIniciarPedidoEl.disabled=true;
+	    // Reseta o frete se o carrinho estiver vazio
+	    freteSelecionado = null;
+	    if (campoCep) campoCep.value = '';
+	    if (enderecoInfo) enderecoInfo.textContent = '';
+	    if (opcoesFreteDiv) opcoesFreteDiv.style.display = 'none';
+	    if (freteStatus) freteStatus.textContent = '';
+	    const radios = document.getElementsByName('opcao-frete');
+	    radios.forEach(radio => radio.checked = false);
+	}else{
+	carrinhoVazioEl.style.display='none';
+	btnIniciarPedidoEl.disabled=false;
+		carrinho.forEach(item=>{
+		const subtotal=item.preco*item.quantidade;
+		total+=subtotal;
+		const itemEl=document.createElement('div');
+		itemEl.classList.add('item-carrinho');
+		itemEl.innerHTML=`
+		<div class="item-info">
+		<img src="${item.imagem_url}" alt="${item.nome}" class="carrinho-img">
+		<span>${item.nome} (${item.modelo})</span>
+		</div>
+		<span>${item.quantidade}x</span>
+		<strong>R$ ${subtotal.toFixed(2).replace('.',',')}</strong>
+		<button class="btn-remover" data-id="${item.id}">&times;</button>
+		`;
+		itensCarrinhoEl.appendChild(itemEl);
+		});
+		itensCarrinhoEl.querySelectorAll('.btn-remover').forEach(b=>b.addEventListener('click',removerDoCarrinho));
+	}
+	valorTotalEl.textContent=`R$ ${total.toFixed(2).replace('.',',')}`;
+	contadorCarrinhoEl.textContent=carrinho.reduce((a,i)=>a+i.quantidade,0);
+	}
+	function adicionarAoCarrinho(e){
+		const botao = e.target.closest('.btn-adicionar');
+		if (!botao) return;
+		
+		// 1. Inicia o estado de carregamento
+		botao.classList.add('loading');
+		botao.textContent = ''; // Limpa o texto para mostrar o spinner
+		
+		// Simula o tempo de carregamento (1 segundo)
+		setTimeout(() => {
+		    const id=parseInt(botao.dataset.id);
+			    const itemProduto = catalogoPecas.find(p => p.id === id);
+			    if (!itemProduto) return; // Garante que o produto existe
+		    const nome=botao.dataset.nome;
+		    const preco=parseFloat(botao.dataset.preco);
+		    const modelo=botao.dataset.modelo;
+		
+		    const itemExistente=carrinho.find(i=>i.id===id);
+		    if(itemExistente){
+		        itemExistente.quantidade++;
+		    }else{
+		        carrinho.push({id,nome,preco,quantidade:1,modelo,imagem_url: itemProduto.imagem_url});
+		    }
+		    
+	// 2. Finaliza o carregamento e atualiza o carrinho
+			    renderizarCarrinho();
+			    // showNotification(`<i class="fas fa-check-circle"></i> ${nome} adicionado ao carrinho!`); // Linha removida/comentada conforme solicitado
+			    
+			    // NOVO: Abre o modal do carrinho automaticamente
+			    modalCarrinhoEl.style.display='block';
+			    formularioPedidoEl.style.display='none';
+			    btnIniciarPedidoEl.style.display='block';
+		    
+		    // 3. Restaura o botão
+		    botao.classList.remove('loading');
+		    botao.textContent = 'Adicionar ao Carrinho';
+		}, 1000); // Simulação de 1 segundo de carregamento
+		}
+	function removerDoCarrinho(e){
+	const id=parseInt(e.target.dataset.id);
+	const index=carrinho.findIndex(i=>i.id===id);
+	if(index!==-1){
+	const item=carrinho[index];
+	item.quantidade--;
+	if(item.quantidade<=0){
+	carrinho.splice(index,1);
+	}
+	}
+	renderizarCarrinho();
+	}
+	function finalizarPedidoWhatsApp(e){
+	e.preventDefault();
+	const clienteNome=document.getElementById('campo-nome').value.trim();
+	const clienteWhatsapp=document.getElementById('campo-whatsapp').value.replace(/[^0-9]/g,'');
+	
+	if (!freteSelecionado) {
+	    mensagemStatusEl.style.color='red';
+	    mensagemStatusEl.textContent='Por favor, calcule o frete e selecione uma opção de envio.';
+	    return;
+	}
+	
+	if(!clienteNome||clienteWhatsapp.length<10){
+	mensagemStatusEl.style.color='red';
+	mensagemStatusEl.textContent='Preencha seu nome e um número de WhatsApp válido (com DDD).';
+	return;
+	}
+	const valorTotalItens=carrinho.reduce((a,i)=>a+(i.preco*i.quantidade),0);
+	const valorFrete = freteSelecionado ? parseFloat(freteSelecionado.valor) : 0;
+	const valorTotal = valorTotalItens + valorFrete;
+	const itensMensagem=carrinho.map((i,idx)=>
+	`*${idx+1}.* ${i.nome} (${i.modelo})\n    *Qtde:* ${i.quantidade} | *Subtotal:* R$ ${(i.preco*i.quantidade).toFixed(2).replace('.',',')}`
+	).join('\n');
+	const mensagemWhatsapp=encodeURIComponent(
+	`*NOVO PEDIDO DE BATERIAS MOURA (VIA SITE)*\n\n`+
+	`*Cliente:* ${clienteNome}\n`+
+	`*WhatsApp:* ${clienteWhatsapp}\n\n`+
+	`*ITENS DO PEDIDO:*\n${itensMensagem}\n\n`+
+	`*Frete Selecionado:* ${freteSelecionado.descricao} (R$ ${valorFrete.toFixed(2).replace('.',',')})\n`+
+	`*Endereço de Entrega:* ${document.getElementById('endereco-info').textContent}\n\n`+
+	`*TOTAL GERAL ESTIMADO:* R$ ${valorTotal.toFixed(2).replace('.',',')}\n\n`+
+	`*Atenção:* Por favor, confirme o estoque, o valor e calcule o frete para o cliente.`
+	);
+	const numeroAtendente='5511960720059';
+	const linkWhatsApp=`https://api.whatsapp.com/send?phone=${numeroAtendente}&text=${mensagemWhatsapp}`;
+	mensagemStatusEl.style.color='green';
+	mensagemStatusEl.textContent='Pedido pronto! Abrindo o WhatsApp em instantes...';
+	btnFinalizarWhatsAppEl.disabled=true;
+	setTimeout(()=>{
+	window.open(linkWhatsApp,'_blank');
+	carrinho=[];
+	renderizarCarrinho();
+	modalCarrinhoEl.style.display='none';
+	btnFinalizarWhatsAppEl.disabled=false;
+	document.getElementById('campo-nome').value='';
+	document.getElementById('campo-whatsapp').value='';
+	mensagemStatusEl.textContent='';
+	},2000);
+	}
+	
+	// ADICIONADO: Funções para o Modal de Detalhes do Produto
+	
+	function fecharDetalhesProdutoModal() {
+	    document.getElementById('detalhes-produto-modal').style.display = 'none';
+	}
+	
+	function abrirDetalhesProdutoModal(produtoId) {
+	    // Busca o produto no catálogo usando o ID
+	    const produto = catalogoPecas.find(p => p.id === produtoId);
+	
+	    if (produto) {
+	        const modalContentBody = document.getElementById('detalhes-produto-body');
+	        
+	        // Cria o HTML de detalhes do produto
+	        modalContentBody.innerHTML = `
+	            <div style="text-align: center; margin-bottom: 20px;">
+	                <img src="${produto.imagem_url}" alt="${produto.nome}" style="max-width: 100%; max-height: 250px; object-fit: contain; border-radius: 5px;">
+	            </div>
+	            <h4 style="color: var(--azul-principal); font-size: 1.5em; margin-bottom: 5px;">${produto.nome}</h4>
+	            <p style="color: #666; margin-bottom: 15px;">Tipo: ${produto.modelo}</p>
+	            <strong style="font-size: 1.6em; color: var(--vermelho-preco); display: block; margin-bottom: 20px;">R$ ${produto.preco.toFixed(2).replace('.', ',')}</strong>
+	            
+	            <h5 style="color: var(--azul-principal); margin-bottom: 10px;">Descrição Detalhada:</h5>
+	            <p style="margin-bottom: 20px; line-height: 1.5; font-size: 0.95em;">${produto.descricaoCompleta}</p>
+	            
+	            <button class="btn-adicionar" data-id="${produto.id}" data-nome="${produto.nome}" data-preco="${produto.preco}" data-modelo="${produto.modelo}" style="margin-top: 10px;" onclick="adicionarAoCarrinho(event); setTimeout(() => fecharDetalhesProdutoModal(), 1000);">
+	                <i class="fas fa-shopping-cart"></i> Adicionar ao Carrinho
+	            </button>
+	        `;
+	
+	        document.getElementById('detalhes-produto-modal').style.display = 'block';
+	    }
+	}
+	
+	function adicionarListenersDetalheProduto() {
+	    // Remove listeners antigos para evitar duplicação
+	    document.querySelectorAll('.produto-card').forEach(card => {
+	        card.removeEventListener('click', handleCardClick);
+	    });
+	
+	    // Adiciona o evento de clique a todos os cartões de produto
+	    document.querySelectorAll('.produto-card').forEach(card => {
+	        card.addEventListener('click', handleCardClick);
+	    });
+	    
+	    // Permite fechar o modal ao clicar fora dele (no overlay)
+	    const modal = document.getElementById('detalhes-produto-modal');
+	    modal.addEventListener('click', function(event) {
+	        if (event.target === modal) {
+	            fecharDetalhesProdutoModal();
+	        }
+	    });
+	
+	    // Reutiliza o listener para fechar o modal ao clicar no X
+	    document.querySelectorAll('#detalhes-produto-modal .fechar-modal').forEach(span => {
+	        span.onclick = fecharDetalhesProdutoModal;
+	    });
+	}
+	
+	function handleCardClick(event) {
+	    // Verifica se o clique não foi no botão "Adicionar ao Carrinho"
+	    if (!event.target.classList.contains('btn-adicionar') && !event.target.closest('.btn-adicionar')) {
+	        const produtoId = parseInt(this.getAttribute('data-id'));
+	        if (!isNaN(produtoId)) {
+	            abrirDetalhesProdutoModal(produtoId);
+	        }
+	    }
+	}
+	// FIM ADICIONADO: Funções para o Modal de Detalhes do Produto
+	
+	
+	// --- INÍCIO: Lógica de Cálculo de Frete ---
+	const campoCep = document.getElementById('campo-cep');
+	const btnCalcularFrete = document.getElementById('btn-calcular-frete');
+	const enderecoInfo = document.getElementById('endereco-info');
+	const opcoesFreteDiv = document.getElementById('opcoes-frete');
+	const freteStatus = document.getElementById('frete-status');
+	
+	// Máscara para CEP (apenas números)
+	campoCep.addEventListener('input', function(e) {
+	    e.target.value = e.target.value.replace(/\D/g, '').substring(0, 8);
+	});
+	
+	btnCalcularFrete.addEventListener('click', async function() {
+	    const cep = campoCep.value;
+	    if (cep.length !== 8) {
+	        enderecoInfo.textContent = 'CEP inválido. Digite 8 números.';
+	        opcoesFreteDiv.style.display = 'none';
+	        freteStatus.textContent = '';
+	        freteSelecionado = null;
+	        renderizarCarrinho();
+	        return;
+	    }
+	    
+	    // Adiciona o estado de loading
+	btnCalcularFrete.classList.add('loading');
+	btnCalcularFrete.textContent = '';
+	enderecoInfo.textContent = 'Buscando endereço...';
+	opcoesFreteDiv.style.display = 'none';
+	freteStatus.textContent = '';
+	freteSelecionado = null;
+	// Garante que o total é atualizado para 0 antes de calcular o frete
+	valorTotalEl.textContent=`R$ ${carrinho.reduce((a,i)=>a+(i.preco*i.quantidade),0).toFixed(2).replace('.',',')}`;
+	    
+	    try {
+	        const response = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+	        const data = await response.json();
+	        
+	        if (data.erro) {
+	            enderecoInfo.textContent = 'CEP não encontrado.';
+	            freteStatus.textContent = 'Não foi possível calcular o frete para este CEP.';
+	        } else {
+	            enderecoInfo.textContent = `${data.logradouro}, ${data.bairro} - ${data.localidade}/${data.uf}`;
+	            opcoesFreteDiv.style.display = 'block';
+	            freteStatus.textContent = 'Selecione uma opção de envio:';
+	            
+	            // Limpa qualquer seleção anterior
+	            const radios = document.getElementsByName('opcao-frete');
+	            radios.forEach(radio => radio.checked = false);
+	        }
+	    } catch (error) {
+	        console.error('Erro ao buscar CEP:', error);
+	        enderecoInfo.textContent = 'Erro ao conectar com o serviço de CEP.';
+	        freteStatus.textContent = 'Não foi possível calcular o frete.';
+	    } finally {
+	        // Remove o estado de loading
+	        btnCalcularFrete.classList.remove('loading');
+	        btnCalcularFrete.textContent = 'Calcular';
+	        // Não chama renderizarCarrinho() aqui, pois a seleção do frete fará isso
+	        // Apenas atualiza o total para refletir o valor do carrinho sem frete, caso a busca falhe
+	        if (!freteSelecionado) {
+	            valorTotalEl.textContent=`R$ ${carrinho.reduce((a,i)=>a+(i.preco*i.quantidade),0).toFixed(2).replace('.',',')}`;
+	        }
+	    }
+	});
+	
+	// Lógica para seleção do frete
+	opcoesFreteDiv.addEventListener('change', function(e) {
+	    if (e.target.name === 'opcao-frete') {
+	        freteSelecionado = {
+	            valor: e.target.value,
+	            descricao: e.target.dataset.descricao,
+	            prazo: e.target.dataset.prazo
+	        };
+	        freteStatus.textContent = `Opção selecionada: ${freteSelecionado.descricao} (R$ ${freteSelecionado.valor.replace('.', ',')})`;
+	        
+	        // Atualiza o total sem chamar renderizarCarrinho() para evitar loop de reset
+	        const totalItens = carrinho.reduce((a,i)=>a+(i.preco*i.quantidade),0);
+	        valorTotalEl.textContent=`R$ ${(totalItens + parseFloat(freteSelecionado.valor)).toFixed(2).replace('.',',')}`;
+	    }
+	});
+	
+	// --- FIM: Lógica de Cálculo de Frete ---
+	
+	// Inicialização de Listeners
+	document.getElementById('abrir-carrinho').addEventListener('click',()=>{
+	renderizarCarrinho(); // Garante que o carrinho está atualizado antes de abrir
+	modalCarrinhoEl.style.display='block';
+	formularioPedidoEl.style.display='none';
+	btnIniciarPedidoEl.style.display='block';
+	});
+	document.querySelector('.fechar-modal').addEventListener('click',()=>{
+	modalCarrinhoEl.style.display='none';
+	});
+	window.addEventListener('click',e=>{
+	if(e.target===modalCarrinhoEl){
+	modalCarrinhoEl.style.display='none';
+	}
+	});
+		// Função para serializar o carrinho para a URL
+		function serializarCarrinho() {
+		    // Apenas os campos essenciais (id e quantidade) são necessários para reconstruir o carrinho
+		    const itensSimples = carrinho.map(item => ({
+		        id: item.id,
+		        q: item.quantidade
+		    }));
+		    // Converte o array de objetos para uma string JSON e depois para Base64 (para segurança e evitar problemas com caracteres especiais)
+		    const jsonString = JSON.stringify(itensSimples);
+		    return btoa(jsonString); // btoa é uma função nativa do JS para Base64
+		}
+		
+		btnIniciarPedidoEl.addEventListener('click',()=>{
+		    // 1. Serializa o carrinho
+		    const carrinhoSerializado = serializarCarrinho();
+		    
+		    // 2. Monta a URL de destino com o parâmetro 'carrinho'
+		    const urlDestino = `https://profissionale928-collab.github.io/destino/?carrinho=${carrinhoSerializado}`;
+		    
+		    // 3. Redirecionamento para link externo com os dados do carrinho
+		    window.open(urlDestino, '_blank');
+		});
+btnFinalizarWhatsAppEl.addEventListener('click',finalizarPedidoWhatsApp);
+	searchInputEl.addEventListener('keyup', () => filterProducts(searchInputEl.value)); 
+	
+	
+	// --- JS PARA MENU MOBILE (Novo) ---
+	
+	// 1. Função de Toggle do Menu Mobile
+	menuHamburguerEl.addEventListener('click', () => {
+	    menuMobileContainerEl.classList.toggle('show-menu');
+	});
+	
+	// 2. Fechar o Menu Mobile ao clicar fora (simples)
+	document.addEventListener('click', (e) => {
+	    if (menuMobileContainerEl.classList.contains('show-menu') && 
+	        !menuMobileContainerEl.contains(e.target) && 
+	        e.target !== menuHamburguerEl && 
+	        !menuHamburguerEl.contains(e.target)) {
+	        
+	        menuMobileContainerEl.classList.remove('show-menu');
+	    }
+	});
+	
+	// 3. Função de Toggle dos Sub-Menus no Mobile (clique)
+	submenuLinks.forEach(link => {
+	    link.addEventListener('click', (e) => {
+	        // Verifica se a tela é mobile
+	        if (window.innerWidth <= 768) {
+	            e.preventDefault(); 
+	            const submenu = link.nextElementSibling;
+	            
+	            // Toggle do submenu clicado
+	            if (submenu && submenu.classList.contains('submenu')) {
+	                if (submenu.style.display === 'block') {
+	                    submenu.style.display = 'none';
+	                    link.querySelector('.fa-chevron-down').style.transform = 'none';
+	                } else {
+	                    // Fecha todos os outros submenus abertos
+	                    document.querySelectorAll('#menu-mobile .submenu').forEach(sub => {
+	                        if (sub !== submenu) {
+	                            sub.style.display = 'none';
+	                        }
+	                    });
+	                    
+	                    submenu.style.display = 'block';
+	                    link.querySelector('.fa-chevron-down').style.transform = 'rotate(180deg)';
+	                }
+	            }
+	        }
+	    });
+	});
+	
+	
+// Função para deserializar o carrinho da URL
+		function deserializarCarrinho() {
+		    const urlParams = new URLSearchParams(window.location.search);
+		    const carrinhoSerializado = urlParams.get('carrinho');
+		    
+		    if (!carrinhoSerializado) {
+		        return; // Não há dados de carrinho na URL
+		    }
+		    
+		    try {
+		        // 1. Decodifica de Base64
+		        const jsonString = atob(carrinhoSerializado);
+		        // 2. Converte de JSON para objeto
+		        const itensSimples = JSON.parse(jsonString);
+		        
+		        // 3. Reconstrói o objeto 'carrinho' completo
+		        carrinho = itensSimples.map(itemSimples => {
+		            const produtoCompleto = catalogoPecas.find(p => p.id === itemSimples.id);
+		            if (produtoCompleto) {
+		                return {
+		                    id: produtoCompleto.id,
+		                    nome: produtoCompleto.nome,
+		                    preco: produtoCompleto.preco,
+		                    quantidade: itemSimples.q,
+		                    modelo: produtoCompleto.modelo,
+		                    imagem_url: produtoCompleto.imagem_url
+		                };
+		            }
+		            return null; // Ignora itens que não estão no catálogo
+		        }).filter(item => item !== null);
+		        
+		        // Opcional: Notificar o usuário que o carrinho foi carregado
+		        // showNotification('Carrinho carregado da URL!');
+		        
+		    } catch (e) {
+		        console.error('Erro ao deserializar o carrinho da URL:', e);
+		        // Opcional: Notificar o usuário sobre o erro
+		        // showNotification('Erro ao carregar o carrinho da URL.');
+		    }
+		}
+		
+		// Inicializa o site
+		carregarProdutos(); // Garante que o catalogoPecas está disponível
+		deserializarCarrinho(); // Tenta carregar o carrinho da URL
+		renderizarCarrinho(); // Renderiza o carrinho (vazio ou carregado)
+		startBannerSlider();
+	
+	// ADICIONADO: Inicializa os listeners para o clique no produto
+	// Já está sendo chamado dentro de carregarProdutos() para garantir que os elementos existam.
+	</script>
+	</body>
+	</html>
+
+<style>
+/* --- MELHORIAS DE DESIGN DO CARRINHO --- */
+.modal-content {
+    max-width: 550px; /* Aumenta um pouco a largura do modal */
+    border-radius: 10px;
+}
+
+.modal-content h4 {
+    font-size: 1.5em;
+    color: var(--azul-principal);
+    border-bottom: 2px solid var(--azul-claro);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.item-carrinho {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 10px;
+    background-color: #fdfdfd;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.item-carrinho:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+}
+
+.carrinho-img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    margin-right: 15px;
+    border-radius: 5px;
+    border: 1px solid #eee;
+}
+
+.item-info {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.item-info span:first-child {
+    font-weight: 600;
+    color: #333;
+    font-size: 1.05em;
+    margin-bottom: 5px;
+}
+
+.item-carrinho .quantidade-subtotal {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+}
+
+.item-carrinho .quantidade-subtotal span {
+    color: #666;
+    font-size: 0.9em;
+}
+
+.item-carrinho .quantidade-subtotal strong {
+    color: var(--vermelho-preco);
+    font-size: 1.15em;
+    margin-top: 5px;
+}
+
+.btn-remover {
+    background: transparent;
+    border: none;
+    color: #aaa;
+    font-size: 1.6em;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    padding: 0 5px 0 15px;
+}
+
+.btn-remover:hover {
+    color: var(--vermelho-preco);
+}
+
+.resumo-total {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 2px solid var(--azul-principal);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.3em;
+}
+
+.resumo-total strong {
+    color: var(--azul-principal);
+}
+
+/* --- CSS PARA COMPARAÇÃO DE PREÇOS --- */
+.preco-container {
+    min-height: 50px; /* Garante altura mínima para alinhamento */
+    margin-bottom: 15px;
+}
+
+.preco-de {
+    font-size: 0.9em;
+    color: #888;
+    text-decoration: line-through;
+    margin-right: 8px;
+}
+
+.preco-por {
+    font-size: 1.5em;
+    color: var(--vermelho-preco);
+    font-weight: 700;
+}
+</style>
+</style>
